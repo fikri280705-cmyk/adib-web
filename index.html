@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Rent — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <section class="auth-panel">
+      <p class="brand-mark">Adib Rent</p>
+      <h1>Siap jalan? Masuk dulu</h1>
+      <p class="auth-lead">Pilih mobil favoritmu, sewa dalam hitungan menit, dan nikmati perjalanan tanpa ribet.</p>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label>
+          <span>Username</span>
+          <input type="text" id="username" name="username" placeholder="admin / user" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="password" name="password" placeholder="••••••••" required />
+        </label>
+        <p id="loginError" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Login Sekarang</button>
+      </form>
+      <div class="auth-hint accounts-hint">
+        <p><strong>Admin</strong> — admin / admin123</p>
+        <p><strong>User</strong> — user / user123</p>
+      </div>
+    </section>
+    <aside class="auth-visual" aria-hidden="true">
+      <div class="auth-visual-inner">
+        <span class="visual-eyebrow">Sewa Mudah & Nyaman</span>
+        <h2>Mobil bersih, harga jelas, perjalanan lebih tenang</h2>
+        <ul>
+          <li>Pilih unit favorit dari katalog lengkap</li>
+          <li>Harga transparan, tanpa biaya tersembunyi</li>
+          <li>Proses cepat, langsung siap dipakai</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>

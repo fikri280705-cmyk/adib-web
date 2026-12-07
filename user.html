@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Rent — Katalog Mobil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="user-page">
+  <header class="user-topbar">
+    <div class="user-brand">
+      <span class="brand-mark">Adib Rent</span>
+      <small>Katalog Sewa Mobil</small>
+    </div>
+    <nav class="user-menu">
+      <a href="user.html" class="user-menu-link active">Katalog Mobil</a>
+      <a href="riwayat.html" class="user-menu-link">Riwayat Pesanan</a>
+    </nav>
+    <div class="user-topbar-actions">
+      <span id="userBadge" class="topbar-chip">User</span>
+      <button type="button" id="logoutBtn" class="btn btn-ghost">Keluar</button>
+    </div>
+  </header>
+
+  <main class="user-main">
+    <section class="user-hero">
+      <p class="visual-eyebrow">Armada siap disewa</p>
+      <h1>Pilih mobil, isi data, langsung ajukan sewa</h1>
+      <p class="user-lead">
+        Pilih kendaraan di bawah, lalu lengkapi formulir penyewaan.
+        Pesanan akan masuk ke laporan admin.
+      </p>
+    </section>
+
+    <section class="fleet-toolbar">
+      <label class="fleet-filter">
+        <span>Filter tipe</span>
+        <select id="filterTipe">
+          <option value="semua">Semua</option>
+          <option value="SUV">SUV</option>
+          <option value="MPV">MPV</option>
+          <option value="Van">Van</option>
+          <option value="Luxury MPV">Luxury MPV</option>
+        </select>
+      </label>
+      <p id="fleetCount" class="fleet-count">0 mobil tersedia</p>
+    </section>
+
+    <section id="fleetGrid" class="fleet-grid" aria-live="polite"></section>
+  </main>
+
+  <div class="modal-overlay" id="bookingModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="bookingTitle">Form Penyewaan</h2>
+          <p id="bookingCarLabel">Pilih mobil terlebih dahulu.</p>
+        </div>
+        <button type="button" id="closeBookingBtn" class="modal-close" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="booking-layout">
+        <div id="bookingPreview" class="booking-preview"></div>
+        <form id="bookingForm" class="form-grid">
+          <input type="hidden" id="bookingCarId" />
+          <input type="hidden" id="bookingKendaraan" />
+          <input type="hidden" id="bookingTarif" />
+
+          <label>
+            <span>Kode</span>
+            <input type="text" id="bookingKode" maxlength="11" placeholder="SEWJKT1001A" required />
+            <small>Posisi 4–6 cabang · 8–10 nomor urut · max 11 karakter</small>
+          </label>
+          <label>
+            <span>Nama Penyewa</span>
+            <input type="text" id="bookingNama" placeholder="Nama lengkap" required />
+          </label>
+          <label>
+            <span>Nomor</span>
+            <input type="text" id="bookingNomor" placeholder="No. telepon / identitas" required />
+          </label>
+          <label>
+            <span>Tarif Per Hari</span>
+            <input type="text" id="bookingTarifDisplay" readonly />
+          </label>
+          <label class="span-2">
+            <span>Lama Sewa</span>
+            <div class="day-chips" id="dayChips">
+              <button type="button" class="day-chip" data-days="1">1 hari</button>
+              <button type="button" class="day-chip active" data-days="2">2 hari</button>
+              <button type="button" class="day-chip" data-days="3">3 hari</button>
+              <button type="button" class="day-chip" data-days="5">5 hari</button>
+              <button type="button" class="day-chip" data-days="7">7 hari</button>
+            </div>
+            <div class="day-custom">
+              <input type="number" id="bookingLamaSewa" min="1" step="1" value="2" required />
+              <span>hari dari waktu pemesanan (realtime)</span>
+            </div>
+          </label>
+          <label>
+            <span>Masa Sewa</span>
+            <input type="text" id="bookingMasaSewa" readonly />
+          </label>
+          <label>
+            <span>Estimasi Biaya</span>
+            <input type="text" id="bookingEstimasi" readonly />
+          </label>
+
+          <div class="form-actions">
+            <button type="button" id="cancelBookingBtn" class="btn btn-ghost">Batal</button>
+            <button type="submit" class="btn btn-primary">Ajukan Sewa</button>
+          </div>
+        </form>
+      </div>
+      <p id="bookingError" class="form-error" hidden></p>
+      <p id="bookingSuccess" class="form-success" hidden></p>
+    </div>
+  </div>
+
+  <script src="js/cars.js"></script>
+  <script src="js/rental.js"></script>
+  <script src="js/user-common.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

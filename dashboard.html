@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Rent — Dashboard Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page admin-pro">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">Adib Rent</span>
+      <small>Admin Control</small>
+    </div>
+    <nav class="sidebar-nav" id="adminNav">
+      <button type="button" class="nav-link active" data-view="overview">Overview</button>
+      <button type="button" class="nav-link" data-view="armada">Kelola Armada</button>
+      <button type="button" class="nav-link" data-view="transaksi">Input Transaksi</button>
+      <button type="button" class="nav-link" data-view="laporan">Laporan</button>
+      <button type="button" class="nav-link" data-view="pengaturan">Pengaturan Denda</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-user">
+        <strong id="userBadge">Admin</strong>
+        <span>Laporan 30 Des 2026</span>
+      </div>
+      <button type="button" id="logoutBtn" class="btn btn-ghost btn-block">Keluar</button>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="topbar">
+      <div>
+        <p class="topbar-label" id="viewLabel">Overview</p>
+        <h1 id="viewTitle">Ringkasan Operasional</h1>
+      </div>
+      <div class="topbar-meta">
+        <span id="dendaTopbarLabel">Denda Rp50.000 / hari</span>
+      </div>
+    </header>
+
+    <section class="admin-view active" data-view-panel="overview">
+      <div class="stat-grid" aria-label="Ringkasan cepat">
+        <article class="stat-card">
+          <p>Total Transaksi</p>
+          <strong id="statTransaksi">0</strong>
+        </article>
+        <article class="stat-card">
+          <p>Dikembalikan</p>
+          <strong id="statKembali">0</strong>
+        </article>
+        <article class="stat-card">
+          <p>Masih Disewa</p>
+          <strong id="statDisewa">0</strong>
+        </article>
+        <article class="stat-card accent">
+          <p>Total Tagihan</p>
+          <strong id="statTagihan">Rp0</strong>
+        </article>
+      </div>
+
+      <div class="panel summary-panel">
+        <div class="panel-head">
+          <h2>Ringkasan Akhir Laporan</h2>
+          <p>Ringkasan realtime berdasarkan waktu pemesanan dan lama sewa.</p>
+        </div>
+        <div class="summary-grid">
+          <div>
+            <span>Jumlah seluruh transaksi</span>
+            <strong id="sumTransaksi">0</strong>
+          </div>
+          <div>
+            <span>Jumlah kendaraan yang dikembalikan</span>
+            <strong id="sumKembali">0</strong>
+          </div>
+          <div>
+            <span>Jumlah kendaraan yang masih disewa</span>
+            <strong id="sumDisewa">0</strong>
+          </div>
+          <div>
+            <span>Total biaya sewa</span>
+            <strong id="sumBiaya">Rp0</strong>
+          </div>
+          <div>
+            <span>Total denda keterlambatan</span>
+            <strong id="sumDenda">Rp0</strong>
+          </div>
+          <div class="highlight">
+            <span>Total seluruh tagihan</span>
+            <strong id="sumTagihan">Rp0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-view" data-view-panel="armada">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tambah Unit Armada</h2>
+          <p>Tambahkan kendaraan baru agar muncul di katalog user dan form transaksi.</p>
+        </div>
+
+        <form id="armadaForm" class="form-grid pro-form">
+          <label>
+            <span>Nama Kendaraan</span>
+            <input type="text" id="armadaNama" placeholder="Contoh: Rush" required />
+          </label>
+          <label>
+            <span>Tipe</span>
+            <select id="armadaTipe" required>
+              <option value="SUV">SUV</option>
+              <option value="MPV">MPV</option>
+              <option value="Van">Van</option>
+              <option value="Luxury MPV">Luxury MPV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </label>
+          <label>
+            <span>Kapasitas</span>
+            <input type="text" id="armadaKapasitas" placeholder="7 penumpang" required />
+          </label>
+          <label>
+            <span>Transmisi</span>
+            <input type="text" id="armadaTransmisi" placeholder="Automatic" required />
+          </label>
+          <label>
+            <span>Tarif Per Hari (Rp)</span>
+            <input type="number" id="armadaTarif" min="1" step="1000" placeholder="400000" required />
+          </label>
+          <label>
+            <span>Gambar (opsional)</span>
+            <input type="file" id="armadaGambar" accept="image/*" />
+            <small>Maksimal 4MB</small>
+          </label>
+          <label class="span-2">
+            <span>Deskripsi</span>
+            <input type="text" id="armadaDeskripsi" placeholder="Keterangan singkat unit" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Tambah Unit</button>
+            <button type="reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+        <p id="armadaSuccess" class="form-success" hidden>Unit armada berhasil ditambahkan.</p>
+        <p id="armadaError" class="form-error" hidden></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Daftar Armada</h2>
+          <p>Upload foto atau hapus unit tambahan. Unit default tidak bisa dihapus.</p>
+        </div>
+        <div id="armadaAdminGrid" class="armada-admin-grid"></div>
+      </div>
+    </section>
+
+    <section class="admin-view" data-view-panel="transaksi">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Input Transaksi Sewa</h2>
+          <p>Lama sewa dihitung realtime dari waktu pemesanan.</p>
+        </div>
+
+        <form id="sewaForm" class="form-grid pro-form">
+          <label>
+            <span>Kode</span>
+            <input type="text" id="kode" maxlength="11" placeholder="SEWJKT1001A" required />
+            <small>Posisi 4–6: kode cabang · Posisi 8–10: nomor urut · max 11 karakter</small>
+          </label>
+          <label>
+            <span>Nama Penyewa</span>
+            <input type="text" id="nama" placeholder="Nama lengkap" required />
+          </label>
+          <label>
+            <span>Nomor</span>
+            <input type="text" id="nomor" placeholder="No. telepon / identitas" required />
+          </label>
+          <label>
+            <span>Kendaraan</span>
+            <select id="kendaraan" required>
+              <option value="">Pilih kendaraan</option>
+            </select>
+          </label>
+          <label>
+            <span>Tarif Per Hari (Rp)</span>
+            <input type="number" id="tarif" min="1" step="1000" required />
+          </label>
+          <label>
+            <span>Lama Sewa (hari)</span>
+            <input type="number" id="lamaSewa" min="1" step="1" value="2" required />
+            <small>Timer realtime dimulai saat transaksi disimpan</small>
+          </label>
+          <label>
+            <span>Estimasi Durasi</span>
+            <input type="text" id="estimasiDurasi" readonly value="2 hari dari waktu pemesanan" />
+          </label>
+
+          <div class="estimate-box" id="adminEstimate">
+            <span>Estimasi biaya sewa</span>
+            <strong>Rp0</strong>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+            <button type="reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+        <p id="formError" class="form-error" hidden></p>
+      </div>
+    </section>
+
+    <section class="admin-view" data-view-panel="laporan">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Laporan Transaksi</h2>
+            <p>Data sewa dari admin dan pengajuan user.</p>
+          </div>
+          <button type="button" id="seedLateBtn" class="btn btn-ghost">Muat Contoh Terlambat</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="laporanTable">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Nomor</th>
+                <th>Kendaraan</th>
+                <th>Kode Cabang</th>
+                <th>No. Urut</th>
+                <th>Lama Sewa</th>
+                <th>Biaya Sewa</th>
+                <th>Denda</th>
+                <th>Status Pengembalian</th>
+                <th>Status Denda</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="laporanBody">
+              <tr class="empty-row">
+                <td colspan="11">Belum ada transaksi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-view" data-view-panel="pengaturan">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Pengaturan Denda</h2>
+          <p>Ubah nominal denda keterlambatan per hari. Perubahan langsung dipakai di perhitungan realtime.</p>
+        </div>
+
+        <form id="dendaForm" class="form-grid pro-form">
+          <label>
+            <span>Denda Per Hari (Rp)</span>
+            <input type="number" id="dendaPerHariInput" min="0" step="1000" required />
+            <small>Default: Rp50.000 / hari</small>
+          </label>
+          <label>
+            <span>Pratinjau</span>
+            <input type="text" id="dendaPreview" readonly />
+          </label>
+
+          <div class="estimate-box">
+            <span>Contoh: terlambat 3 hari</span>
+            <strong id="dendaContohHitung">Rp150.000</strong>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Denda</button>
+            <button type="button" id="resetDendaBtn" class="btn btn-ghost">Reset ke Rp50.000</button>
+          </div>
+        </form>
+        <p id="dendaSaveMsg" class="form-success" hidden>Pengaturan denda tersimpan.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/cars.js"></script>
+  <script src="js/rental.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

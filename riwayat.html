@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Rent — Riwayat Pesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="user-page">
+  <header class="user-topbar">
+    <div class="user-brand">
+      <span class="brand-mark">Adib Rent</span>
+      <small>Riwayat Pesanan</small>
+    </div>
+    <nav class="user-menu">
+      <a href="user.html" class="user-menu-link">Katalog Mobil</a>
+      <a href="riwayat.html" class="user-menu-link active">Riwayat Pesanan</a>
+    </nav>
+    <div class="user-topbar-actions">
+      <span id="userBadge" class="topbar-chip">User</span>
+      <button type="button" id="logoutBtn" class="btn btn-ghost">Keluar</button>
+    </div>
+  </header>
+
+  <main class="user-main">
+    <section class="user-hero">
+      <p class="visual-eyebrow">Realtime Timer</p>
+      <h1>Riwayat & sisa waktu sewa</h1>
+      <p class="user-lead">
+        Timer berjalan dari waktu pemesanan sampai lama sewa yang dipilih habis.
+      </p>
+    </section>
+
+    <section class="stat-grid history-stats">
+      <article class="stat-card">
+        <p>Total Pesanan</p>
+        <strong id="histTotal">0</strong>
+      </article>
+      <article class="stat-card">
+        <p>Sedang Berjalan</p>
+        <strong id="histBerjalan">0</strong>
+      </article>
+      <article class="stat-card accent">
+        <p>Total Tagihan</p>
+        <strong id="histTagihan">Rp0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head row">
+        <div>
+          <h2>Daftar Riwayat</h2>
+          <p>Update otomatis setiap detik.</p>
+        </div>
+        <a href="user.html" class="btn btn-primary">Sewa Mobil Lagi</a>
+      </div>
+
+      <div id="riwayatList" class="riwayat-list"></div>
+    </section>
+  </main>
+
+  <script src="js/cars.js"></script>
+  <script src="js/rental.js"></script>
+  <script src="js/user-common.js"></script>
+  <script src="js/riwayat.js"></script>
+</body>
+</html>
