@@ -20,6 +20,7 @@
       <button type="button" class="nav-link" data-view="armada">Kelola Armada</button>
       <button type="button" class="nav-link" data-view="transaksi">Input Transaksi</button>
       <button type="button" class="nav-link" data-view="laporan">Laporan</button>
+      <button type="button" class="nav-link" data-view="feedback">Kritik & Saran</button>
       <button type="button" class="nav-link" data-view="pengaturan">Pengaturan Denda</button>
     </nav>
     <div class="sidebar-foot">
@@ -250,6 +251,19 @@
       </div>
     </section>
 
+    <section class="admin-view" data-view-panel="feedback">
+      <div class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Kritik & Saran dari User</h2>
+            <p>Pesan yang dikirim user untuk ditinjau admin.</p>
+          </div>
+          <span id="feedbackUnreadBadge" class="topbar-chip">0 belum dibaca</span>
+        </div>
+        <div id="feedbackAdminList" class="feedback-list"></div>
+      </div>
+    </section>
+
     <section class="admin-view" data-view-panel="pengaturan">
       <div class="panel">
         <div class="panel-head">
@@ -285,6 +299,7 @@
 
   <script src="js/cars.js"></script>
   <script src="js/rental.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

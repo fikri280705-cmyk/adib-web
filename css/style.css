@@ -434,6 +434,66 @@ select {
   grid-column: 1 / -1;
 }
 
+.form-grid textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  padding: 0.85rem 1rem;
+  outline: none;
+  resize: vertical;
+  min-height: 120px;
+  font: inherit;
+}
+
+.form-grid textarea:focus {
+  border-color: rgba(232, 168, 56, 0.65);
+  box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.15);
+}
+
+.feedback-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.feedback-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  background: rgba(15, 20, 25, 0.4);
+}
+
+.feedback-card.is-unread {
+  border-color: rgba(232, 168, 56, 0.4);
+  background: rgba(232, 168, 56, 0.06);
+}
+
+.feedback-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: start;
+  margin-bottom: 0.7rem;
+}
+
+.feedback-card-top strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.feedback-time,
+.feedback-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.feedback-body {
+  margin: 0 0 0.7rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
 .day-chips {
   display: flex;
   flex-wrap: wrap;

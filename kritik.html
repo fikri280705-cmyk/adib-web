@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adib Rent — Kritik & Saran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="user-page">
+  <header class="user-topbar">
+    <div class="user-brand">
+      <span class="brand-mark">Adib Rent</span>
+      <small>Kritik & Saran</small>
+    </div>
+    <nav class="user-menu">
+      <a href="user.html" class="user-menu-link">Katalog Mobil</a>
+      <a href="riwayat.html" class="user-menu-link">Riwayat Pesanan</a>
+      <a href="kritik.html" class="user-menu-link active">Kritik & Saran</a>
+    </nav>
+    <div class="user-topbar-actions">
+      <span id="userBadge" class="topbar-chip">User</span>
+      <button type="button" id="logoutBtn" class="btn btn-ghost">Keluar</button>
+    </div>
+  </header>
+
+  <main class="user-main">
+    <section class="user-hero">
+      <p class="visual-eyebrow">Suara pelanggan</p>
+      <h1>Kirim kritik & saran</h1>
+      <p class="user-lead">
+        Bantu kami meningkatkan layanan Adib Rent. Sampaikan masukanmu dengan jelas.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Form Kritik & Saran</h2>
+        <p>Isi dengan jelas agar mudah ditindaklanjuti.</p>
+      </div>
+
+      <form id="kritikForm" class="form-grid">
+        <label>
+          <span>Nama</span>
+          <input type="text" id="kritikNama" placeholder="Nama lengkap" required />
+        </label>
+        <label>
+          <span>Kontak (opsional)</span>
+          <input type="text" id="kritikKontak" placeholder="No. WA / email" />
+        </label>
+        <label class="span-2">
+          <span>Kategori</span>
+          <div class="day-chips" id="kategoriChips">
+            <button type="button" class="day-chip active" data-kategori="Kritik">Kritik</button>
+            <button type="button" class="day-chip" data-kategori="Saran">Saran</button>
+            <button type="button" class="day-chip" data-kategori="Keluhan">Keluhan</button>
+            <button type="button" class="day-chip" data-kategori="Apresiasi">Apresiasi</button>
+          </div>
+          <input type="hidden" id="kritikKategori" value="Kritik" />
+        </label>
+        <label class="span-2">
+          <span>Pesan</span>
+          <textarea id="kritikIsi" rows="5" placeholder="Tulis kritik atau saranmu di sini..." required></textarea>
+        </label>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Kirim</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+      <p id="kritikError" class="form-error" hidden></p>
+      <p id="kritikSuccess" class="form-success" hidden></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Pesan yang Saya Kirim</h2>
+        <p>Riwayat kritik & saran dari akun ini.</p>
+      </div>
+      <div id="kritikList" class="feedback-list"></div>
+    </section>
+  </main>
+
+  <script src="js/feedback.js"></script>
+  <script src="js/rental.js"></script>
+  <script src="js/user-common.js"></script>
+  <script src="js/kritik.js"></script>
+</body>
+</html>

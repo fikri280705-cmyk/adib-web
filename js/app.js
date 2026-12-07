@@ -25,6 +25,7 @@ const VIEW_META = {
   armada: { label: "Armada", title: "Kelola Armada & Foto Mobil" },
   transaksi: { label: "Transaksi", title: "Input Data Sewa" },
   laporan: { label: "Laporan", title: "Laporan Transaksi" },
+  feedback: { label: "Feedback", title: "Kritik & Saran User" },
   pengaturan: { label: "Pengaturan", title: "Pengaturan Denda" },
 };
 
@@ -42,6 +43,7 @@ function switchView(view) {
   const meta = VIEW_META[view] || VIEW_META.overview;
   viewLabel.textContent = meta.label;
   viewTitle.textContent = meta.title;
+  if (view === "feedback") renderFeedbackAdmin();
 }
 
 nav.addEventListener("click", (event) => {
@@ -299,6 +301,7 @@ document.getElementById("resetDendaBtn").addEventListener("click", () => {
 });
 
 document.getElementById("seedLateBtn").addEventListener("click", () => {
+  // Force hanya dari tombol: refresh timer contoh, tetap jaga status Selesai jika ada
   transaksi = seedContohTerlambat(true);
   render(true);
   switchView("laporan");
@@ -486,17 +489,86 @@ function renderSummary() {
   document.getElementById("sumTagihan").textContent = formatRupiah(totalTagihan);
 }
 
+const feedbackAdminList = document.getElementById("feedbackAdminList");
+const feedbackUnreadBadge = document.getElementById("feedbackUnreadBadge");
+
+function renderFeedbackAdmin() {
+  const list = loadFeedback();
+  const unread = list.filter((item) => !item.dibaca).length;
+  feedbackUnreadBadge.textContent = `${unread} belum dibaca`;
+
+  if (!list.length) {
+    feedbackAdminList.innerHTML = `
+      <div class="fleet-empty">Belum ada kritik/saran dari user.</div>`;
+    return;
+  }
+
+  feedbackAdminList.innerHTML = list
+    .map((item) => {
+      const waktu = formatDateTime(item.waktu);
+      return `
+        <article class="feedback-card ${item.dibaca ? "" : "is-unread"}" data-feedback-id="${item.id}">
+          <div class="feedback-card-top">
+            <div>
+              <strong>${escapeHtml(item.nama)}</strong>
+              <span class="feedback-time">${escapeHtml(waktu)}</span>
+            </div>
+            <span class="badge badge-run">${escapeHtml(item.kategori)}</span>
+          </div>
+          <p class="feedback-body">${escapeHtml(item.isi)}</p>
+          <p class="feedback-meta">
+            Akun: ${escapeHtml(item.dari)}
+            ${item.kontak ? ` · Kontak: ${escapeHtml(item.kontak)}` : ""}
+            · ${item.dibaca ? "Sudah dibaca" : "Belum dibaca"}
+          </p>
+          <div class="aksi-cell">
+            ${
+              item.dibaca
+                ? `<button type="button" class="btn btn-ghost btn-tiny" data-feedback-unread="${item.id}">Tandai Belum Dibaca</button>`
+                : `<button type="button" class="btn btn-primary btn-tiny" data-feedback-read="${item.id}">Tandai Dibaca</button>`
+            }
+            <button type="button" class="btn-danger" data-feedback-delete="${item.id}">Hapus</button>
+          </div>
+        </article>`;
+    })
+    .join("");
+}
+
+feedbackAdminList.addEventListener("click", (event) => {
+  const readBtn = event.target.closest("[data-feedback-read]");
+  if (readBtn) {
+    markFeedbackRead(readBtn.getAttribute("data-feedback-read"), true);
+    renderFeedbackAdmin();
+    return;
+  }
+
+  const unreadBtn = event.target.closest("[data-feedback-unread]");
+  if (unreadBtn) {
+    markFeedbackRead(unreadBtn.getAttribute("data-feedback-unread"), false);
+    renderFeedbackAdmin();
+    return;
+  }
+
+  const deleteBtn = event.target.closest("[data-feedback-delete]");
+  if (deleteBtn) {
+    if (!confirm("Hapus kritik/saran ini?")) return;
+    deleteFeedback(deleteBtn.getAttribute("data-feedback-delete"));
+    renderFeedbackAdmin();
+  }
+});
+
 function render(full = true) {
   if (full) renderTable();
   renderSummary();
   syncDendaUI();
+  renderFeedbackAdmin();
 }
 
 fillKendaraanOptions();
 renderArmadaAdmin();
 syncEstimasi();
 syncDendaUI();
-transaksi = seedContohTerlambat(true).map((item) => {
+transaksi = seedContohTerlambat(false).map((item) => {
   const lama = Math.max(1, Number(item.lamaSewa) || 1);
   const mulai = new Date(item.waktuPemesanan || Date.now()).getTime();
   return {

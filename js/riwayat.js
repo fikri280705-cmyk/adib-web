@@ -3,7 +3,8 @@ if (!currentUser) {
   /* redirect handled */
 } else {
   setupUserChrome(currentUser);
-  seedContohTerlambat(true);
+  // Hanya buat contoh jika belum ada — jangan reset status Selesai dari admin
+  seedContohTerlambat(false);
 
   const riwayatList = document.getElementById("riwayatList");
 
@@ -14,6 +15,7 @@ if (!currentUser) {
   }
 
   function renderRiwayat() {
+    // Baca ulang dari storage supaya status Selesai dari admin langsung terlihat
     const mine = getMine();
     const liveRows = mine.map((item) => ({ item, live: evaluasiRealtime(item) }));
 

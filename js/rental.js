@@ -281,9 +281,26 @@ function buatContohTransaksiTerlambat() {
   };
 }
 
-function seedContohTerlambat(force = true) {
-  const list = loadTransaksi().filter((item) => item.id !== "contoh-telat-001");
-  list.unshift(buatContohTransaksiTerlambat());
+function seedContohTerlambat(force = false) {
+  const list = loadTransaksi();
+  const existingIndex = list.findIndex((item) => item.id === "contoh-telat-001");
+
+  // Jangan timpa status Selesai / denda manual yang sudah diubah admin
+  if (existingIndex !== -1 && !force) {
+    return list;
+  }
+
+  const contoh = buatContohTransaksiTerlambat();
+  if (existingIndex !== -1) {
+    const prev = list[existingIndex];
+    contoh.sudahKembali = Boolean(prev.sudahKembali);
+    contoh.waktuKembali = prev.waktuKembali || "";
+    if (prev.dendaManual != null) contoh.dendaManual = prev.dendaManual;
+    list[existingIndex] = contoh;
+  } else {
+    list.unshift(contoh);
+  }
+
   saveTransaksi(list);
   return list;
 }
