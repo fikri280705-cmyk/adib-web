@@ -194,9 +194,10 @@ if (!currentUser) {
       kendaraan: document.getElementById("bookingKendaraan").value,
       tarif: bookingTarif.value,
       lamaSewa: bookingLamaSewa.value,
-      waktuPemesanan: new Date().toISOString(),
+      waktuPengajuan: new Date().toISOString(),
       sumber: "user",
       dibuatOleh: currentUser,
+      statusAcc: "menunggu",
     };
 
     const error = validateSewaInput(data);
@@ -211,7 +212,7 @@ if (!currentUser) {
     saveTransaksi(list);
 
     bookingSuccess.hidden = false;
-    bookingSuccess.innerHTML = `Pesanan tersimpan. Timer ${escapeHtml(String(data.lamaSewa))} hari dimulai sekarang.`;
+    bookingSuccess.innerHTML = `Pengajuan sewa tersimpan. Status <strong>Menunggu</strong> ACC admin.`;
 
     setTimeout(() => {
       closeBooking();

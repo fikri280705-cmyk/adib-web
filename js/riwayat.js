@@ -41,14 +41,18 @@ if (!currentUser) {
       .map(({ item, live }) => {
         const statusClass = statusBadgeClass(live.statusPengembalian);
         const dendaClass = live.melewatiBatas ? "badge-warn" : "badge-muted";
-        const timerLabel = live.selesai
-          ? "Status masa sewa"
-          : live.terlambat
-            ? "Waktu keterlambatan"
-            : "Sisa waktu sewa";
+        const timerLabel = live.menunggu
+          ? "Status pengajuan"
+          : live.ditolak
+            ? "Status pengajuan"
+            : live.selesai
+              ? "Status masa sewa"
+              : live.terlambat
+                ? "Waktu keterlambatan"
+                : "Sisa waktu sewa";
 
         return `
-          <article class="riwayat-card ${live.terlambat ? "is-late" : live.selesai ? "is-done" : ""}">
+          <article class="riwayat-card ${live.terlambat ? "is-late" : live.selesai ? "is-done" : live.menunggu ? "is-wait" : ""}">
             <div class="riwayat-card-top">
               <div>
                 <h3>${escapeHtml(item.kendaraan)}</h3>

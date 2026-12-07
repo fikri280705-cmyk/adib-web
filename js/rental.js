@@ -64,24 +64,37 @@ function hitungTransaksi(input) {
   let lamaSewa = Number(input.lamaSewa);
   if (!Number.isFinite(lamaSewa) || lamaSewa <= 0) lamaSewa = 1;
 
-  const waktuPemesanan = input.waktuPemesanan || new Date().toISOString();
-  const mulaiMs = new Date(waktuPemesanan).getTime();
-  const selesaiMs = mulaiMs + lamaSewa * DAY_MS;
-  const masaBerakhir = new Date(selesaiMs).toISOString();
+  const sumber = input.sumber || "admin";
+  // Sewa dari user harus menunggu ACC admin dulu
+  const statusAcc = input.statusAcc || (sumber === "user" ? "menunggu" : "disetujui");
+  const waktuPengajuan = input.waktuPengajuan || new Date().toISOString();
+  // Timer baru jalan setelah disetujui
+  const waktuPemesanan =
+    statusAcc === "disetujui"
+      ? input.waktuPemesanan || new Date().toISOString()
+      : "";
 
   const biayaSewa = lamaSewa * Number(input.tarif);
-  const live = evaluasiRealtime({
+  const draft = {
     waktuPemesanan,
-    masaBerakhir,
+    waktuPengajuan,
     lamaSewa,
     biayaSewa,
-  });
+    statusAcc,
+    sudahKembali: false,
+  };
+  const live = evaluasiRealtime(draft);
 
   const kode = String(input.kode || "").trim().toUpperCase().slice(0, 11);
   // Posisi 4–6 (index 3..5): kode cabang | Posisi 8–10 (index 7..9): nomor urut
   const kodePadded = kode.padEnd(11, " ");
   const kodeCabang = kodePadded.substring(3, 6).trim();
   const nomorUrut = kodePadded.substring(7, 10).trim();
+
+  const mulaiMs = waktuPemesanan ? new Date(waktuPemesanan).getTime() : Date.now();
+  const masaBerakhir = waktuPemesanan
+    ? new Date(mulaiMs + lamaSewa * DAY_MS).toISOString()
+    : "";
 
   return {
     id: crypto.randomUUID(),
@@ -93,6 +106,7 @@ function hitungTransaksi(input) {
     nomor: input.nomor,
     kendaraan: input.kendaraan,
     tarif: Number(input.tarif),
+    waktuPengajuan,
     waktuPemesanan,
     masaBerakhir,
     lamaSewa,
@@ -103,12 +117,64 @@ function hitungTransaksi(input) {
     statusDenda: live.statusDenda,
     berlangsung: live.berlangsung,
     sudahKembali: false,
-    sumber: input.sumber || "admin",
+    statusAcc,
+    sumber,
     dibuatOleh: input.dibuatOleh || "",
   };
 }
 
 function evaluasiRealtime(item, now = Date.now()) {
+  const statusAcc = item.statusAcc || "disetujui";
+  const biayaSewa = Number(item.biayaSewa) || 0;
+
+  if (statusAcc === "menunggu") {
+    return {
+      berlangsung: false,
+      terlambat: false,
+      selesai: false,
+      menunggu: true,
+      ditolak: false,
+      sudahKembali: false,
+      melewatiBatas: false,
+      dalamMasaSewa: false,
+      progress: 0,
+      remainingMs: 0,
+      terlambatMs: 0,
+      hariTerlambat: 0,
+      countdownLabel: "Menunggu ACC admin",
+      denda: 0,
+      totalTagihan: biayaSewa,
+      statusPengembalian: "Menunggu",
+      statusDenda: "Tidak ada denda",
+      waktuPemesananLabel: formatDateTime(item.waktuPengajuan || item.waktuPemesanan),
+      masaBerakhirLabel: "-",
+    };
+  }
+
+  if (statusAcc === "ditolak") {
+    return {
+      berlangsung: false,
+      terlambat: false,
+      selesai: false,
+      menunggu: false,
+      ditolak: true,
+      sudahKembali: false,
+      melewatiBatas: false,
+      dalamMasaSewa: false,
+      progress: 0,
+      remainingMs: 0,
+      terlambatMs: 0,
+      hariTerlambat: 0,
+      countdownLabel: "Sewa ditolak admin",
+      denda: 0,
+      totalTagihan: 0,
+      statusPengembalian: "Ditolak",
+      statusDenda: "Tidak ada denda",
+      waktuPemesananLabel: formatDateTime(item.waktuPengajuan || item.waktuPemesanan),
+      masaBerakhirLabel: "-",
+    };
+  }
+
   let mulai = new Date(item.waktuPemesanan || item.tanggalSewa || Date.now()).getTime();
   if (Number.isNaN(mulai)) mulai = Date.now();
 
@@ -153,13 +219,14 @@ function evaluasiRealtime(item, now = Date.now()) {
   const progress = alreadyReturned
     ? 100
     : Math.min(100, Math.max(0, (Math.max(0, now - mulai) / totalDurasi) * 100));
-  const biayaSewa = Number(item.biayaSewa);
   const totalTagihan = biayaSewa + denda;
 
   return {
     berlangsung: statusPengembalian === "Berlangsung",
     terlambat: statusPengembalian === "Terlambat",
     selesai: statusPengembalian === "Selesai",
+    menunggu: false,
+    ditolak: false,
     sudahKembali: alreadyReturned,
     melewatiBatas,
     dalamMasaSewa: now < selesai,
@@ -179,11 +246,35 @@ function evaluasiRealtime(item, now = Date.now()) {
 
 function statusBadgeClass(status) {
   if (status === "Selesai") return "badge-ok";
-  if (status === "Terlambat") return "badge-warn";
+  if (status === "Terlambat" || status === "Ditolak") return "badge-warn";
+  if (status === "Menunggu") return "badge-wait";
   return "badge-run";
 }
 
+function setujuiSewa(item, setujui = true) {
+  if (!setujui) {
+    return {
+      ...item,
+      statusAcc: "ditolak",
+      waktuPemesanan: "",
+      masaBerakhir: "",
+      sudahKembali: false,
+    };
+  }
+
+  const sekarang = new Date().toISOString();
+  const lama = Math.max(1, Number(item.lamaSewa) || 1);
+  return {
+    ...item,
+    statusAcc: "disetujui",
+    waktuPemesanan: sekarang,
+    masaBerakhir: new Date(Date.now() + lama * DAY_MS).toISOString(),
+    sudahKembali: false,
+  };
+}
+
 function tandaiSelesai(item, selesai = true) {
+  if ((item.statusAcc || "disetujui") !== "disetujui") return item;
   if (!selesai) {
     const next = { ...item, sudahKembali: false };
     delete next.waktuKembali;
@@ -275,6 +366,8 @@ function buatContohTransaksiTerlambat() {
     statusDenda: live.statusDenda,
     berlangsung: false,
     sudahKembali: false,
+    statusAcc: "disetujui",
+    waktuPengajuan: waktuPemesanan,
     sumber: "user",
     dibuatOleh: "User",
     isContoh: true,
@@ -295,6 +388,7 @@ function seedContohTerlambat(force = false) {
     const prev = list[existingIndex];
     contoh.sudahKembali = Boolean(prev.sudahKembali);
     contoh.waktuKembali = prev.waktuKembali || "";
+    contoh.statusAcc = prev.statusAcc || "disetujui";
     if (prev.dendaManual != null) contoh.dendaManual = prev.dendaManual;
     list[existingIndex] = contoh;
   } else {

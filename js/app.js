@@ -317,6 +317,18 @@ tbody.addEventListener("click", (event) => {
     return;
   }
 
+  const accBtn = event.target.closest("[data-acc]");
+  if (accBtn) {
+    const id = accBtn.getAttribute("data-acc");
+    const setujui = accBtn.getAttribute("data-setujui") === "1";
+    transaksi = transaksi.map((item) =>
+      item.id === id ? setujuiSewa(item, setujui) : item
+    );
+    saveTransaksi(transaksi);
+    render(true);
+    return;
+  }
+
   const selesaiBtn = event.target.closest("[data-selesai]");
   if (selesaiBtn) {
     const id = selesaiBtn.getAttribute("data-selesai");
@@ -385,9 +397,18 @@ function renderTable() {
       const statusClass = statusBadgeClass(live.statusPengembalian);
       const dendaClass = live.melewatiBatas ? "badge-warn" : "badge-muted";
       const manual = item.dendaManual != null;
-      const actionBtn = live.selesai
-        ? `<button type="button" class="btn btn-ghost btn-tiny" data-selesai="${item.id}" data-done="0">Buka Lagi</button>`
-        : `<button type="button" class="btn btn-primary btn-tiny" data-selesai="${item.id}" data-done="1">Selesai</button>`;
+      let actionBtn = "";
+      if (live.menunggu) {
+        actionBtn = `
+          <button type="button" class="btn btn-primary btn-tiny" data-acc="${item.id}" data-setujui="1">ACC</button>
+          <button type="button" class="btn btn-ghost btn-tiny" data-acc="${item.id}" data-setujui="0">Tolak</button>`;
+      } else if (live.ditolak) {
+        actionBtn = `<span class="feedback-meta">Ditolak</span>`;
+      } else if (live.selesai) {
+        actionBtn = `<button type="button" class="btn btn-ghost btn-tiny" data-selesai="${item.id}" data-done="0">Buka Lagi</button>`;
+      } else {
+        actionBtn = `<button type="button" class="btn btn-primary btn-tiny" data-selesai="${item.id}" data-done="1">Selesai</button>`;
+      }
 
       return `
         <tr data-row-id="${item.id}">
@@ -400,10 +421,10 @@ function renderTable() {
             ${item.lamaSewa} hari
             <div class="timer-text ${live.terlambat ? "late" : ""}" data-timer="${item.id}">${live.countdownLabel}</div>
           </td>
-          <td>${formatRupiah(item.biayaSewa)}</td>
+          <td>${formatRupiah(live.ditolak ? 0 : item.biayaSewa)}</td>
           <td>
             <div class="denda-edit">
-              <input type="number" min="0" step="1000" value="${live.denda}" data-edit-denda="${item.id}" />
+              <input type="number" min="0" step="1000" value="${live.denda}" data-edit-denda="${item.id}" ${live.menunggu || live.ditolak ? "disabled" : ""} />
               ${
                 manual
                   ? `<button type="button" class="btn-danger" data-reset-denda="${item.id}">Auto</button>`
@@ -467,7 +488,7 @@ function renderSummary() {
   const totalTransaksi = transaksi.length;
   const dikembalikan = liveItems.filter((row) => row.live.selesai).length;
   const masihDisewa = liveItems.filter(
-    (row) => row.live.berlangsung || row.live.terlambat
+    (row) => row.live.berlangsung || row.live.terlambat || row.live.menunggu
   ).length;
   const totalBiaya = transaksi.reduce((sum, t) => sum + t.biayaSewa, 0);
   const totalDenda = liveItems.reduce((sum, row) => sum + row.live.denda, 0);
